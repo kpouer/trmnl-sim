@@ -1,0 +1,10 @@
+# Trunk configuration for building and serving the wasm32 target
+# Usage: trunk serve  (dev) or trunk build --release  (prod)
+
+[build]
+target = "index.html"
+dist = "dist"
+
+[serve]
+port = 8080
+open = true
