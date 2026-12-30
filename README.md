@@ -16,10 +16,19 @@ Written in Rust with [egui](https://github.com/emilk/egui).
 
 ## Requirements
 
-- A recent stable Rust toolchain (the project uses the 2024 edition)
+- Rust 1.95 or later
 - For the web build: the `wasm32-unknown-unknown` target and [Trunk](https://trunkrs.dev)
 
+## Install
+
+```sh
+cargo install --locked trmnl-sim
+trmnl-sim
+```
+
 ## Run on the desktop
+
+From a clone of the repository:
 
 ```sh
 cargo run --release
@@ -28,6 +37,8 @@ cargo run --release
 Set `RUST_LOG=info` to see the requests in the terminal.
 
 ## Run in the browser
+
+From a clone of the repository:
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -56,7 +67,7 @@ The settings, including the API key, are saved **unencrypted** on your machine
 
 ## Deployment
 
-The workflow in `.github/workflows/pages.yml` builds the web app and deploys it to GitHub Pages on every push to `main`.
+The workflow in `.github/workflows/pages.yml` builds the web app and deploys it to GitHub Pages on every pushed tag.
 In the repository settings, set **Pages > Source** to **GitHub Actions**.
 
 ## License
