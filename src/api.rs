@@ -42,7 +42,7 @@ pub struct DisplayResult {
     pub image_height: u32,
 }
 
-/// Build the full `GET /api/display` URL from a base URL and device ID.
+/// Build the full `GET /api/display` URL from a base URL.
 pub fn build_display_url(base_url: &str) -> String {
     let base = base_url.trim_end_matches('/');
     format!("{base}/api/display")

@@ -24,7 +24,6 @@ enum FetchState {
 pub struct TrmnlSimApp {
     // Configuration
     base_url: String,
-    device_id: String,
     api_key: String,
 
     // Polling state
@@ -52,21 +51,19 @@ const DEFAULT_URL: &str = "https://trmnl.com";
 impl TrmnlSimApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         // Restore persisted config if available.
-        let (base_url, device_id, api_key) = if let Some(storage) = cc.storage {
+        let (base_url, api_key) = if let Some(storage) = cc.storage {
             let base = eframe::get_value::<String>(storage, "base_url")
                 .unwrap_or_else(|| DEFAULT_URL.to_string());
-            let id = eframe::get_value::<String>(storage, "device_id").unwrap_or_default();
             let key = eframe::get_value::<String>(storage, "api_key").unwrap_or_default();
-            (base, id, key)
+            (base, key)
         } else {
-            (DEFAULT_URL.to_string(), String::new(), String::new())
+            (DEFAULT_URL.to_string(), String::new())
         };
 
         let (tx, rx) = mpsc::channel();
 
         Self {
             base_url,
-            device_id,
             api_key,
             last_response: None,
             last_error: None,
@@ -167,10 +164,10 @@ impl TrmnlSimApp {
         if matches!(self.fetch_state, FetchState::Loading) {
             return;
         }
-        if let Some(next) = self.next_refresh {
-            if Instant::now() >= next {
-                self.spawn_fetch();
-            }
+        if let Some(next) = self.next_refresh
+            && Instant::now() >= next
+        {
+            self.spawn_fetch();
         }
     }
 
@@ -180,10 +177,6 @@ impl TrmnlSimApp {
 
         ui.label("API Base URL:");
         ui.text_edit_singleline(&mut self.base_url);
-        ui.add_space(4.0);
-
-        ui.label("Device ID (optional):");
-        ui.text_edit_singleline(&mut self.device_id);
         ui.add_space(4.0);
 
         ui.label("API Key (Access-Token):");
@@ -350,7 +343,6 @@ impl eframe::App for TrmnlSimApp {
 
     fn save(&mut self, storage: &mut dyn eframe::Storage) {
         eframe::set_value(storage, "base_url", &self.base_url);
-        eframe::set_value(storage, "device_id", &self.device_id);
         eframe::set_value(storage, "api_key", &self.api_key);
     }
 }

@@ -2,24 +2,17 @@ use super::{ApiError, DisplayResponse, DisplayResult, build_display_url, decode_
 use trmnl_api::device::headers;
 
 /// Fetch and decode the next display image. Blocks the calling thread.
-pub fn fetch_display(
-    base_url: &str,
-    api_key: &str,
-) -> Result<DisplayResult, ApiError> {
+pub fn fetch_display(base_url: &str, api_key: &str) -> Result<DisplayResult, ApiError> {
     let url = build_display_url(base_url);
     log::info!("GET {url}");
 
     let client = reqwest::blocking::Client::new();
-    let mut req = client
-        .get(&url)
-        .header("User-Agent", "trmnl-sim/0.1");
+    let mut req = client.get(&url).header("User-Agent", "trmnl-sim/0.1");
     // Device API key (Devices > Edit > Developer perks).
     if !api_key.is_empty() {
         req = req.header(headers::ACCESS_TOKEN, api_key);
     }
-    let resp = req
-        .send()
-        .map_err(|e| ApiError::Network(e.to_string()))?;
+    let resp = req.send().map_err(|e| ApiError::Network(e.to_string()))?;
 
     let status = resp.status().as_u16();
     if !resp.status().is_success() {
@@ -27,9 +20,7 @@ pub fn fetch_display(
         return Err(ApiError::Http(status, body));
     }
 
-    let body = resp
-        .text()
-        .map_err(|e| ApiError::Decode(e.to_string()))?;
+    let body = resp.text().map_err(|e| ApiError::Decode(e.to_string()))?;
     let display: DisplayResponse =
         serde_json::from_str(&body).map_err(|e| ApiError::Decode(e.to_string()))?;
 

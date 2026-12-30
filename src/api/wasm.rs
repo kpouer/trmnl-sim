@@ -2,17 +2,12 @@ use super::{ApiError, DisplayResponse, DisplayResult, build_display_url, decode_
 use trmnl_api::device::headers;
 
 /// Fetch and decode the next display image. Async — designed for wasm32.
-pub async fn fetch_display(
-    base_url: &str,
-    api_key: &str,
-) -> Result<DisplayResult, ApiError> {
+pub async fn fetch_display(base_url: &str, api_key: &str) -> Result<DisplayResult, ApiError> {
     let url = build_display_url(base_url);
     log::info!("GET {url}");
 
     let client = reqwest::Client::new();
-    let mut req = client
-        .get(&url)
-        .header("User-Agent", "trmnl-sim/0.1");
+    let mut req = client.get(&url).header("User-Agent", "trmnl-sim/0.1");
     // Device API key (Devices > Edit > Developer perks).
     if !api_key.is_empty() {
         req = req.header(headers::ACCESS_TOKEN, api_key);
