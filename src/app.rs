@@ -1,4 +1,5 @@
 use eframe::egui::{self, Color32, ColorImage, RichText, TextureHandle, TextureOptions};
+use egui::Button;
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::time::Duration;
 use web_time::Instant;
@@ -184,7 +185,10 @@ impl TrmnlSimApp {
         ui.add_space(8.0);
 
         ui.horizontal(|ui| {
-            if ui.button("🔄 Refresh now").clicked() {
+            if ui
+                .add_enabled(!self.api_key.is_empty(), Button::new("🔄 Refresh now"))
+                .clicked()
+            {
                 self.spawn_fetch();
             }
             ui.checkbox(&mut self.auto_poll, "Auto-poll");
