@@ -7,7 +7,10 @@ pub async fn fetch_display(base_url: &str, api_key: &str) -> Result<DisplayResul
     log::info!("GET {url}");
 
     let client = reqwest::Client::new();
-    let mut req = client.get(&url).header("User-Agent", "trmnl-sim/0.1");
+    let mut req = client.get(&url).header(
+        "User-Agent",
+        concat!("trmnl-sim/", env!("CARGO_PKG_VERSION")),
+    );
     // Device API key (Devices > Edit > Developer perks).
     if !api_key.is_empty() {
         req = req.header(headers::ACCESS_TOKEN, api_key);

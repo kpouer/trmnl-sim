@@ -12,7 +12,8 @@ categories = ["simulation", "development-tools"]
 include = [
     "/src/**/*.rs",
     "/README.md",
-    "/LICENSE"
+    "/LICENSE",
+    "/weather.png"
 ]
 
 [dependencies]
