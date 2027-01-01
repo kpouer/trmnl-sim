@@ -7,6 +7,10 @@ Written in Rust with [egui](https://github.com/emilk/egui).
 
 > This is an unofficial project. It is not affiliated with or endorsed by TRMNL.
 
+## Example
+
+![weather](/weather.png "Weather").
+
 ## Features
 
 - Native desktop app and WebAssembly build from the same code
